@@ -145,6 +145,7 @@ downloads.download = (options, callback = () => {}, configs = {}, start = true) 
     const onerror = async error => {
       console.warn('Job Failed:', error.message);
       info.error = error.message;
+      info.errorDetail = error.i18n;
       info.state = 'interrupted';
       // we cannot download, let's use native
       if (
@@ -173,6 +174,7 @@ downloads.download = (options, callback = () => {}, configs = {}, start = true) 
         info.dead !== true
       ) {
         info.error += '. Using fetch API...';
+        info.errorDetail = downloadError(info.error, 'engineRetryWithFetch', error).i18n;
         info.state = 'in_progress';
         if (!info.file) {
           info.file = new File(undefined, configs['use-memory-disk']);
@@ -207,7 +209,7 @@ downloads.download = (options, callback = () => {}, configs = {}, start = true) 
           }
           else {
             controller.abort();
-            onerror(Error('Failed to fetch'), true);
+            onerror(downloadError('Failed to fetch', 'engineFetchFailed'), true);
           }
         });
       }
@@ -257,6 +259,7 @@ downloads.download = (options, callback = () => {}, configs = {}, start = true) 
     info.paused = current;
     if (current === false) {
       info.error = '';
+      delete info.errorDetail;
     }
     info.state = 'in_progress';
     if (current && core.properties.downloaded === core.properties.size && core.properties.downloaded) {
@@ -375,7 +378,7 @@ const manager = {
       }
       return r;
     });
-    const object = ({id, state, exists, paused, core, error, links}) => {
+    const object = ({id, state, exists, paused, core, error, errorDetail, links}) => {
       const {queue, mime, downloaded, size, filename = '', fileextension, finalUrl, link, restored} = core.properties;
       return {
         id,
@@ -396,6 +399,7 @@ const manager = {
         speed: core.speed(),
         threads: core.gets.size,
         error,
+        errorDetail,
         restored
       };
     };

@@ -1,22 +1,24 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Move to Disk :: Turbo Download Manager</title>
+  <title data-i18n="saveDialogTitle">Move to Disk :: Turbo Download Manager</title>
   <link rel="stylesheet" type="text/css" href="index.css">
 </head>
 <body>
   <div id="box">
-    <span>Move "</span><b id="filename">...</b><span>" to Disk</span>
+    <span data-i18n="saveFileLabel">File to save:</span> <b id="filename"></b>
   </div>
 
   <div id="footnote">
-    <span>Copy the filename and paste it into the save dialog box</span>
+    <span data-i18n="saveCopyHint">Copy the filename and paste it into the save dialog box</span>
   </div>
   <div id="tools">
-    <input type="button" value="Remove" id="remove">
-    <input type="button" value="Copy Name" id="copy">
-    <input type="button" value="Save As" id="save">
+    <input type="button" value="Remove" data-i18n-value="saveRemove" id="remove">
+    <input type="button" value="Copy Name" data-i18n-value="saveCopyName" id="copy">
+    <input type="button" value="Save As" data-i18n-value="saveAs" id="save">
   </div>
+  <script src="/data/i18n.js"></script>
+  <script src="../errors.js"></script>
   <script type="text/javascript" src="../file.js"></script>
   <script type="text/javascript" src="index.js"></script>
 </body>

@@ -11,6 +11,6 @@ chrome.runtime.sendMessage({
     });
   }
   else {
-    alert('There is no media link in this tab');
+    alert(chrome.i18n.getMessage('noMediaInTab'));
   }
 });

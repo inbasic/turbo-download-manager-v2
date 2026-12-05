@@ -2,10 +2,15 @@
 
 const toast = document.getElementById('toast');
 
+for (const label of document.querySelectorAll('[data-menu-item]')) {
+  const name = chrome.i18n.getMessage(label.dataset.menuItem);
+  label.textContent = chrome.i18n.getMessage('optionsContextMenuItem', name);
+}
+
 // reset
 document.getElementById('reset').addEventListener('click', e => {
   if (e.detail === 1) {
-    toast.textContent = 'Double-click to reset!';
+    toast.textContent = chrome.i18n.getMessage('optionsConfirmReset');
     window.setTimeout(() => toast.textContent = '', 750);
   }
   else {
@@ -39,7 +44,7 @@ document.getElementById('save').addEventListener('click', () => {
   }, () => {
     document.getElementById('cache.size').value = cache;
     document.getElementById('queue.size').value = queue;
-    toast.textContent = 'Options saved';
+    toast.textContent = chrome.i18n.getMessage('optionsSaved');
     window.setTimeout(() => toast.textContent = '', 750);
   });
 });

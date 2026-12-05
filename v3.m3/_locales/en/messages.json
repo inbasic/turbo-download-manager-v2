@@ -1,5 +1,630 @@
 {
   "description": {
     "message": "A download manager with speed acceleration, site spider, dynamic segmentation, resume, pause, and download recovery"
+  },
+  "interfaceLanguage": {
+    "message": "en",
+    "description": "BCP 47 language tag for the translated interface."
+  },
+  "menuExtractLinks": {
+    "message": "Extract Links"
+  },
+  "menuDownloadLink": {
+    "message": "Download Link"
+  },
+  "menuStoreLink": {
+    "message": "Store Link"
+  },
+  "menuDownloadImage": {
+    "message": "Download Image"
+  },
+  "menuStoreImage": {
+    "message": "Store Image"
+  },
+  "menuDownloadMedia": {
+    "message": "Download Media"
+  },
+  "menuStoreMedia": {
+    "message": "Store Media"
+  },
+  "menuExtractMediaLinks": {
+    "message": "Extract Media Links"
+  },
+  "menuClearDetectedMedia": {
+    "message": "Clear Detected Media List (for this tab)"
+  },
+  "menuOpenTestPage": {
+    "message": "Open Test Page"
+  },
+  "mediaAvailable": {
+    "message": "Use page context to download or store collected media links"
+  },
+  "noDownloadLink": {
+    "message": "There is no link to download"
+  },
+  "downloadedFileMissing": {
+    "message": "I am not able to find the downloaded file!"
+  },
+  "downloadInterrupted": {
+    "message": "The downloading job got interrupted"
+  },
+  "noMediaInTab": {
+    "message": "There is no media link in this tab"
+  },
+  "noLinkInSelection": {
+    "message": "There is no link in the active selection"
+  },
+  "offscreenReason": {
+    "message": "Run the Turbo Download Manager download engine"
+  },
+  "saveDialogTitle": {
+    "message": "Move to Disk :: Turbo Download Manager"
+  },
+  "saveFileLabel": {
+    "message": "File to save:"
+  },
+  "saveCopyHint": {
+    "message": "Copy the filename and paste it into the save dialog box"
+  },
+  "saveRemove": {
+    "message": "Remove"
+  },
+  "saveCopyName": {
+    "message": "Copy Name"
+  },
+  "saveAs": {
+    "message": "Save As"
+  },
+  "saveWait": {
+    "message": "Please wait…"
+  },
+  "saveDone": {
+    "message": "Done"
+  },
+  "saveNameCopied": {
+    "message": "Filename copied to the clipboard"
+  },
+  "saveConfirmRemove": {
+    "message": "Remove this file from the extension’s internal storage?"
+  },
+  "saveRemoved": {
+    "message": "Removed"
+  },
+  "saveUnknownSize": {
+    "message": "unknown size"
+  },
+  "saveSizeToDisk": {
+    "message": "Save to disk ($size$)",
+    "placeholders": {
+      "size": {
+        "content": "$1"
+      }
+    }
+  },
+  "managerClearCompleted": {
+    "message": "Clear Completed"
+  },
+  "managerClearCompletedTitle": {
+    "message": "Clear all completed jobs."
+  },
+  "managerClearFailed": {
+    "message": "Clear Failed"
+  },
+  "managerClearFailedTitle": {
+    "message": "Clear all failed jobs. Use Shift + Click to cancel all currently paused jobs."
+  },
+  "managerDetach": {
+    "message": "Detach"
+  },
+  "managerDetachTitle": {
+    "message": "Open in detached mode (in a browser tab)"
+  },
+  "managerAddJobs": {
+    "message": "Add Jobs"
+  },
+  "managerAddJobsTitle": {
+    "message": "Add new downloading jobs. Use Shift + Click to open the interface without extracting media links from the current tab or the clipboard."
+  },
+  "managerMediaDetectionTitle": {
+    "message": "Without this permission, TDM only offers to download media streams that are played in a browser tab. With this permission, the extension observes media related network activities whether they are played or not."
+  },
+  "managerMediaDetection": {
+    "message": "Enable Media Link Detection"
+  },
+  "managerNo": {
+    "message": "No"
+  },
+  "managerYes": {
+    "message": "Yes"
+  },
+  "managerEmpty": {
+    "message": "Files you download appear here"
+  },
+  "managerQueued": {
+    "message": "In Queue"
+  },
+  "managerOptimize": {
+    "message": "OPTIMIZE"
+  },
+  "managerVectorize": {
+    "message": "VECTORIZE"
+  },
+  "managerConvert": {
+    "message": "CONVERT"
+  },
+  "managerReader": {
+    "message": "READER"
+  },
+  "managerBeautify": {
+    "message": "BEAUTIFY"
+  },
+  "managerExtract": {
+    "message": "EXTRACT"
+  },
+  "managerCancel": {
+    "message": "CANCEL"
+  },
+  "managerPause": {
+    "message": "PAUSE"
+  },
+  "managerResume": {
+    "message": "RESUME"
+  },
+  "managerStart": {
+    "message": "START"
+  },
+  "managerShow": {
+    "message": "SHOW"
+  },
+  "managerRemove": {
+    "message": "REMOVE"
+  },
+  "managerUnknownSize": {
+    "message": "NA"
+  },
+  "managerSpeedThreads": {
+    "message": "Speed: $SPEED$/s, Threads: $THREADS$,",
+    "placeholders": {
+      "speed": {
+        "content": "$1",
+        "example": "1.5 MB"
+      },
+      "threads": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "managerSpeed": {
+    "message": "Speed: $SPEED$/s,",
+    "placeholders": {
+      "speed": {
+        "content": "$1",
+        "example": "1.5 MB"
+      }
+    }
+  },
+  "managerSizeProgress": {
+    "message": "$RECEIVED$ of $TOTAL$",
+    "placeholders": {
+      "received": {
+        "content": "$1",
+        "example": "1.5 MB"
+      },
+      "total": {
+        "content": "$2",
+        "example": "3.0 MB"
+      }
+    }
+  },
+  "managerSize": {
+    "message": "Size: $SIZE$",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "1.5 MB"
+      }
+    }
+  },
+  "managerMerging": {
+    "message": "Merging Segments. Please wait..."
+  },
+  "managerError_FILE_FAILED": {
+    "message": "The file could not be saved."
+  },
+  "managerError_FILE_ACCESS_DENIED": {
+    "message": "Access to the file was denied."
+  },
+  "managerError_FILE_NO_SPACE": {
+    "message": "There is not enough disk space."
+  },
+  "managerError_FILE_NAME_TOO_LONG": {
+    "message": "The filename is too long."
+  },
+  "managerError_FILE_TOO_LARGE": {
+    "message": "The file is too large."
+  },
+  "managerError_FILE_VIRUS_INFECTED": {
+    "message": "A virus was detected in the file."
+  },
+  "managerError_FILE_TRANSIENT_ERROR": {
+    "message": "A temporary file error occurred."
+  },
+  "managerError_FILE_BLOCKED": {
+    "message": "The file was blocked."
+  },
+  "managerError_FILE_SECURITY_CHECK_FAILED": {
+    "message": "The file failed the security check."
+  },
+  "managerError_FILE_TOO_SHORT": {
+    "message": "The file was shorter than expected."
+  },
+  "managerError_FILE_HASH_MISMATCH": {
+    "message": "The file checksum did not match."
+  },
+  "managerError_FILE_SAME_AS_SOURCE": {
+    "message": "The destination file is the same as the source file."
+  },
+  "managerError_NETWORK_FAILED": {
+    "message": "A network error occurred."
+  },
+  "managerError_NETWORK_TIMEOUT": {
+    "message": "The network connection timed out."
+  },
+  "managerError_NETWORK_DISCONNECTED": {
+    "message": "The network connection was lost."
+  },
+  "managerError_NETWORK_SERVER_DOWN": {
+    "message": "The server is down."
+  },
+  "managerError_NETWORK_INVALID_REQUEST": {
+    "message": "The network request was invalid."
+  },
+  "managerError_SERVER_FAILED": {
+    "message": "A server error occurred."
+  },
+  "managerError_SERVER_NO_RANGE": {
+    "message": "The server does not support range requests."
+  },
+  "managerError_SERVER_BAD_CONTENT": {
+    "message": "The server returned invalid content."
+  },
+  "managerError_SERVER_UNAUTHORIZED": {
+    "message": "The server requires authentication."
+  },
+  "managerError_SERVER_CERT_PROBLEM": {
+    "message": "There was a problem with the server certificate."
+  },
+  "managerError_SERVER_FORBIDDEN": {
+    "message": "The server denied access."
+  },
+  "managerError_SERVER_UNREACHABLE": {
+    "message": "The server could not be reached."
+  },
+  "managerError_SERVER_CONTENT_LENGTH_MISMATCH": {
+    "message": "The size of the data received did not match the size reported by the server."
+  },
+  "managerError_SERVER_CROSS_ORIGIN_REDIRECT": {
+    "message": "The server redirected the download to another origin."
+  },
+  "managerError_USER_CANCELED": {
+    "message": "The download was canceled."
+  },
+  "managerError_USER_SHUTDOWN": {
+    "message": "The download stopped when the browser closed."
+  },
+  "managerError_CRASH": {
+    "message": "The download was interrupted by a crash."
+  },
+  "addTitle": {
+    "message": "Add new Jobs :: Turbo Download Manager"
+  },
+  "addHeading": {
+    "message": "Add a new Job"
+  },
+  "addDownloadList": {
+    "message": "Download List"
+  },
+  "addLink": {
+    "message": "Link"
+  },
+  "addReferrer": {
+    "message": "Referrer"
+  },
+  "addThreads": {
+    "message": "Threads:"
+  },
+  "addFilenamePlaceholder": {
+    "message": "Suggested Filename (optional)"
+  },
+  "addUrlPlaceholder": {
+    "message": "Downloadable URL (required)"
+  },
+  "addReferrerPlaceholder": {
+    "message": "Referrer URL (optional)"
+  },
+  "addThreadsHint": {
+    "message": "This is the maximum simultaneous number of threads that will be used"
+  },
+  "addRemove": {
+    "message": "Remove"
+  },
+  "addButton": {
+    "message": "Add"
+  },
+  "addSubmit": {
+    "message": "Submit"
+  },
+  "addKeepHls": {
+    "message": "Remove not HLS"
+  },
+  "addKeepHlsHint": {
+    "message": "Remove all detected media links except detected HTTP Live Stream (HLS) (M3U8) ones"
+  },
+  "addStoreLinks": {
+    "message": "Store Link(s)"
+  },
+  "addStoreLinksHint": {
+    "message": "Keep in the list but do not download"
+  },
+  "addMerge": {
+    "message": "Merge and Download"
+  },
+  "addMergeHint": {
+    "message": "Consider all links in the download list as different segments of a single binary file. This is useful to get a chunked media file. Make sure to remove links that are not part of the file first. Also, note that links need to be in the correct order."
+  },
+  "addDownloadLinks": {
+    "message": "Download Link(s)"
+  },
+  "addDownloadLinksHint": {
+    "message": "Download right now"
+  },
+  "addEmptyList": {
+    "message": "Your new downloading jobs appear here. For M3U8 links wait for parsing."
+  },
+  "addJobCount": {
+    "message": "Number of jobs: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "addFetchFailed": {
+    "message": "Failed to fetch"
+  },
+  "addParsing": {
+    "message": "Parsing..."
+  },
+  "addExtractionAborted": {
+    "message": "extraction aborted"
+  },
+  "addParsingM3u8": {
+    "message": "Parsing M3U8. Please wait..."
+  },
+  "addDuplicateUrl": {
+    "message": "This URL is already in the list"
+  },
+  "addCannotMerge": {
+    "message": "There is at least one job which is segmented! Cannot merge jobs"
+  },
+  "addInvalidKeyLength": {
+    "message": "The AES-128 key must be 16 bytes long."
+  },
+  "addInvalidIvLength": {
+    "message": "The AES-128 initialization vector must be 16 bytes long."
+  },
+  "addUnsupportedEncryption": {
+    "message": "The encryption method \"$method$\" is not supported.",
+    "placeholders": {
+      "method": {
+        "content": "$1",
+        "example": "SAMPLE-AES"
+      }
+    }
+  },
+  "addParsingProgress": {
+    "message": "Parsing M3U8 ($percent$%)...",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "75"
+      }
+    }
+  },
+  "addSegments": {
+    "message": "Segments: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "24"
+      }
+    }
+  },
+  "addEncryptedSegments": {
+    "message": "Segments (AES-128): $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "24"
+      }
+    }
+  },
+  "addParseFailed": {
+    "message": "Failed: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1",
+        "example": "Invalid playlist"
+      }
+    }
+  },
+  "addInvalidUrl": {
+    "message": "Enter a valid URL."
+  },
+  "addChooseHlsStream": {
+    "message": "Which HLS stream would you like to download for this link?\n$url$\n\n$streams$",
+    "placeholders": {
+      "url": {
+        "content": "$1",
+        "example": "https://example.org/master.m3u8"
+      },
+      "streams": {
+        "content": "$2",
+        "example": "1. 1920 × 1080"
+      }
+    }
+  },
+  "optionsTitle": {
+    "message": "Turbo Download Manager :: Options Page"
+  },
+  "optionsMaxMediaRequests": {
+    "message": "Maximum number of media requests to keep for each tab"
+  },
+  "optionsMaxDownloads": {
+    "message": "Maximum number of simultaneous downloading jobs"
+  },
+  "optionsKeepAwake": {
+    "message": "Prevent from sleep while downloading"
+  },
+  "optionsAwakeSystem": {
+    "message": "System"
+  },
+  "optionsAwakeDisplay": {
+    "message": "Display"
+  },
+  "optionsAwakeNone": {
+    "message": "None"
+  },
+  "optionsSupport": {
+    "message": "Support Development"
+  },
+  "optionsReset": {
+    "message": "Factory Reset"
+  },
+  "optionsSave": {
+    "message": "Save"
+  },
+  "optionsContextMenuItem": {
+    "message": "Add context menu item for \"$item$\"",
+    "placeholders": {
+      "item": {
+        "content": "$1",
+        "example": "Download Link"
+      }
+    }
+  },
+  "optionsSaved": {
+    "message": "Options saved"
+  },
+  "optionsConfirmReset": {
+    "message": "Double-click to reset!"
+  },
+  "engineRequestedSizeExceeded": {
+    "message": "The download exceeds the requested size."
+  },
+  "engineFileSizeExceeded": {
+    "message": "More data was downloaded than the file was expected to contain."
+  },
+  "engineRetryLimit": {
+    "message": "The maximum number of retries was reached."
+  },
+  "engineSectionsTooLarge": {
+    "message": "The downloaded segments are larger than the file."
+  },
+  "engineIncomplete": {
+    "message": "The file is incomplete, but there are no more segments to download."
+  },
+  "engineSizeMismatch": {
+    "message": "Content-Range and Content-Length report different file sizes."
+  },
+  "engineNoContentRange": {
+    "message": "The server did not return a Content-Range header."
+  },
+  "engineCannotVerify": {
+    "message": "The file could not be verified."
+  },
+  "engineNotReady": {
+    "message": "The file is not ready."
+  },
+  "engineBadResponse": {
+    "message": "The server returned an unsuccessful response."
+  },
+  "engineMissingLink": {
+    "message": "The download address could not be found."
+  },
+  "engineCannotConnect": {
+    "message": "Could not connect to the server."
+  },
+  "engineMissingSize": {
+    "message": "The server did not report the file size."
+  },
+  "engineSizeLimit": {
+    "message": "The file exceeds the permitted size."
+  },
+  "engineLengthNotComputable": {
+    "message": "The server reports that the file size cannot be calculated."
+  },
+  "engineAcceptRanges": {
+    "message": "The server did not advertise byte ranges (Accept-Ranges: $VALUE$).",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "none"
+      }
+    }
+  },
+  "engineSegmentStatus": {
+    "message": "The server returned HTTP $STATUS$ for a segment request.",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "200"
+      }
+    }
+  },
+  "engineCannotResume": {
+    "message": "Cannot resume: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "Connection refused"
+      }
+    }
+  },
+  "engineInsufficientSpace": {
+    "message": "The file needs $SIZE$ bytes, but only $AVAILABLE$ bytes are available.",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "2048"
+      },
+      "available": {
+        "content": "$2",
+        "example": "1024"
+      }
+    }
+  },
+  "engineEncryptionUnsupported": {
+    "message": "The encryption method $METHOD$ is not supported.",
+    "placeholders": {
+      "method": {
+        "content": "$1",
+        "example": "AES-256"
+      }
+    }
+  },
+  "engineRetryWithFetch": {
+    "message": "$REASON$ Retrying with the Fetch API…",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "The server did not report the file size."
+      }
+    }
+  },
+  "engineFetchFailed": {
+    "message": "Could not fetch the file."
   }
 }

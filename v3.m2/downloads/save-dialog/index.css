@@ -31,7 +31,8 @@ input[type=button]:active {
 #box {
   flex: 1;
   display: grid;
-  grid-template-columns: min-content  min-content minmax(20px, auto) 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.4em;
   align-items: center;
   overflow: hidden;
   text-overflow: ellipsis;
