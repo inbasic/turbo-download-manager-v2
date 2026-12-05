@@ -93,12 +93,14 @@ h1 {
 #list > input[type=submit] {
   display: none;
 }
-body[data-count="0"] #list > div::before {
-  content: 'Your new downloading jobs appear here. For M3U8 links wait for parsing.';
+#empty-list {
+  display: none;
+}
+body[data-count="0"] #empty-list {
   position: absolute;
   margin: 20px;
   width: calc(100% - 40px);
-  height: 100%;
+  height: calc(100% - 40px);
   display: flex;
   align-items: center;
   justify-content: center;

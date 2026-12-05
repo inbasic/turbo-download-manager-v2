@@ -500,7 +500,7 @@ class SGet { /* a single threading get */
   policy(method, value) {
     if (method === 'abort-when-size-exceeds') {
       if (value < this.size) {
-        throw Error('Download size exceeds the requested size.');
+        throw downloadError('Download size exceeds the requested size.', 'engineRequestedSizeExceeded');
       }
       this['max-size'] = value;
     }
@@ -598,7 +598,7 @@ class MGet { /* extends multi-threading */
     }
     else if (this.properties.downloaded > this.properties.size) {
       this.pause();
-      this.finish(false, Error('downloaded size exceeds file size'));
+      this.finish(false, downloadError('downloaded size exceeds file size', 'engineFileSizeExceeded'));
     }
   }
   /*
@@ -632,19 +632,19 @@ class MGet { /* extends multi-threading */
   support(response) {
     const size = Number(response.headers.get('Content-Length'));
     if (!size) {
-      return 'Server does not report size';
+      return downloadError('Server does not report size', 'engineMissingSize');
     }
     if (size >= this.configs['max-file-size']) {
-      return 'filesize exceeds the allowed limit';
+      return downloadError('filesize exceeds the allowed limit', 'engineSizeLimit');
     }
     this.properties.size = size;
     const type = response.headers.get('Accept-Ranges');
 
     if (type !== 'bytes') {
-      return '"Accept-Ranges" header is ' + type;
+      return downloadError('"Accept-Ranges" header is ' + type, 'engineAcceptRanges', type);
     }
     if (response.headers.get['Length-Computable'] === 'false') {
-      return '"Length-Computable" header is false';
+      return downloadError('"Length-Computable" header is false', 'engineLengthNotComputable');
     }
   }
   /* fix the range associate with a broken get */
@@ -693,7 +693,7 @@ class MGet { /* extends multi-threading */
           const e = this.support(response);
           if (e) {
             this.pause();
-            return this.finish(false, Error(e));
+            return this.finish(false, e);
           }
           // everything looks fine. Let's fix max-segment-size
           this.fixConfigs();
@@ -741,7 +741,7 @@ class MGet { /* extends multi-threading */
     if (properties.errors > configs['max-retires']) { // max retries
       if (gets.size === 0) {
         properties.paused = true;
-        this.finish(false, Error('max retires reached'));
+        this.finish(false, downloadError('max retires reached', 'engineRetryLimit'));
       }
       return;
     }
@@ -750,7 +750,7 @@ class MGet { /* extends multi-threading */
     }
     if (properties.downloaded > properties.size) { // max retries
       properties.paused = true;
-      this.finish(false, Error('filesize is smaller than downloaded sections'));
+      this.finish(false, downloadError('filesize is smaller than downloaded sections', 'engineSectionsTooLarge'));
       return;
     }
     const range = this.range();
@@ -761,7 +761,7 @@ class MGet { /* extends multi-threading */
           this.finish(true);
         }
         else {
-          this.finish(false, Error('no range left and there is no ongoing thread'));
+          this.finish(false, downloadError('no range left and there is no ongoing thread', 'engineIncomplete'));
         }
       }
       return;
@@ -778,7 +778,7 @@ class MGet { /* extends multi-threading */
               // on some cases, Content-Range value does not match with the Content-Length
               if (size !== this.properties.size) {
                 this.pause();
-                return this.finish(false, Error('Content-Range reports different size than Content-Length!'));
+                return this.finish(false, downloadError('Content-Range reports different size than Content-Length!', 'engineSizeMismatch'));
               }
               this.thread();
               // since we have a new connection clear the errors count
@@ -786,12 +786,12 @@ class MGet { /* extends multi-threading */
             }
             else {
               this.pause();
-              this.finish(false, Error('server is not returning the "Content-Range" header'));
+              this.finish(false, downloadError('server is not returning the "Content-Range" header', 'engineNoContentRange'));
             }
           }
           else if (response.status !== 206) {
             this.pause();
-            this.finish(false, Error('response type of a segmented request is ' + response.status));
+            this.finish(false, downloadError('response type of a segmented request is ' + response.status, 'engineSegmentStatus', response.status));
           }
         }
       }
@@ -1037,9 +1037,9 @@ class FGet extends MSGet { /* extends write to disk */
       else {
         return await download();
       }
-      throw Error('File cannot be verified');
+      throw downloadError('File cannot be verified', 'engineCannotVerify');
     }
-    throw Error('File is not ready');
+    throw downloadError('File is not ready', 'engineNotReady');
   }
 }
 class NFGet extends FGet { /* extends filename guessing */
@@ -1160,7 +1160,7 @@ class SNGet extends NFGet { /* extends session restore */
     if (response.ok) {
       return response;
     }
-    throw Error('response status is not ok');
+    throw downloadError('response status is not ok', 'engineBadResponse');
   }
   /* id = get.properties.file.id */
   async restore(id) {
@@ -1185,7 +1185,7 @@ class SNGet extends NFGet { /* extends session restore */
     this.observe.extra(extra);
 
     if (properties.link === undefined) {
-      throw Error('Cannot find link address');
+      throw downloadError('Cannot find link address', 'engineMissingLink');
     }
     if (properties.configs) {
       Object.assign(this.configs, properties.configs);
@@ -1193,9 +1193,9 @@ class SNGet extends NFGet { /* extends session restore */
     // restore response (optional)
     try {
       const response = await this.service(properties.link);
-      const message = this.support(response);
-      if (message) {
-        throw Error(message);
+      const error = this.support(response);
+      if (error) {
+        throw error;
       }
       this.headers(response);
     }
@@ -1217,14 +1217,14 @@ class SNGet extends NFGet { /* extends session restore */
         });
         if (response.ok) {
           controller.abort();
-          const message = this.support(response);
-          if (message) {
-            throw Error(message);
+          const error = this.support(response);
+          if (error) {
+            throw error;
           }
           this.headers(response);
         }
         else {
-          throw Error('Cannot connect to the server');
+          throw downloadError('Cannot connect to the server', 'engineCannotConnect');
         }
       }
       if (properties.restored === false) {
@@ -1241,7 +1241,7 @@ class SNGet extends NFGet { /* extends session restore */
     }
     catch (e) {
       properties.paused = true;
-      this.finish(false, Error('cannot resume, ' + e.message));
+      this.finish(false, downloadError('cannot resume, ' + e.message, 'engineCannotResume', e));
     }
     super.resume();
   }

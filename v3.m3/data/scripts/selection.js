@@ -31,7 +31,7 @@
       });
     }
     else {
-      alert('There is no link in the active selection');
+      alert(chrome.i18n.getMessage('noLinkInSelection'));
     }
   });
 }

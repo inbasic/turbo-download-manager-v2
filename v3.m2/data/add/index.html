@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Add new Jobs :: Turbo Download Manager</title>
+  <title data-i18n="addTitle">Add new Jobs :: Turbo Download Manager</title>
   <link rel="stylesheet" type="text/css" href="index.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta charset="utf-8">
@@ -9,42 +9,44 @@
 <template id="entry">
   <div class="entry">
     <span name="links"></span>
-    <input type="text" name="filename" placeholder="Suggested Filename (optional)">
-    <label>Threads: <input type="number" name="threads" min="1" max="8"></label>
-    <span>Link</span>
-    <input type="text" name="link" placeholder="Downloadable URL (required)" required>
-    <span>Referrer</span>
-    <input type="text" name="referrer" placeholder="Referrer URL (optional)">
-    <input type="submit" value="Remove" data-command="remove">
+    <input type="text" name="filename" placeholder="Suggested Filename (optional)" data-i18n-placeholder="addFilenamePlaceholder">
+    <label><span data-i18n="addThreads">Threads:</span> <input type="number" name="threads" min="1" max="8"></label>
+    <span data-i18n="addLink">Link</span>
+    <input type="text" name="link" placeholder="Downloadable URL (required)" data-i18n-placeholder="addUrlPlaceholder" required>
+    <span data-i18n="addReferrer">Referrer</span>
+    <input type="text" name="referrer" placeholder="Referrer URL (optional)" data-i18n-placeholder="addReferrerPlaceholder">
+    <input type="submit" value="Remove" data-i18n-value="addRemove" data-command="remove">
   </div>
 </template>
 <body data-count="0">
-  <h1>Add a new Job</h1>
+  <h1 data-i18n="addHeading">Add a new Job</h1>
   <div id="new">
     <form class="entry">
       <span name="links"></span>
-      <input type="text" name="filename" placeholder="Suggested Filename (optional)">
-      <label>Threads: <input type="number" placeholder="3" name="threads" min="1" max="8" title="This is the maximum simultaneous number of threads that will be used"></label>
-      <span>Link</span>
-      <input type="text" name="link" placeholder="Downloadable URL (required)" required autofocus>
-      <span>Referrer</span>
-      <input type="text" name="referrer" placeholder="Referrer URL (optional)">
-      <input type="submit" value="Add">
+      <input type="text" name="filename" placeholder="Suggested Filename (optional)" data-i18n-placeholder="addFilenamePlaceholder">
+      <label><span data-i18n="addThreads">Threads:</span> <input type="number" placeholder="3" name="threads" min="1" max="8" title="This is the maximum simultaneous number of threads that will be used" data-i18n-title="addThreadsHint"></label>
+      <span data-i18n="addLink">Link</span>
+      <input type="text" name="link" placeholder="Downloadable URL (required)" data-i18n-placeholder="addUrlPlaceholder" required autofocus>
+      <span data-i18n="addReferrer">Referrer</span>
+      <input type="text" name="referrer" placeholder="Referrer URL (optional)" data-i18n-placeholder="addReferrerPlaceholder">
+      <input type="submit" value="Add" data-i18n-value="addButton">
     </form>
   </div>
 
-  <h1>Download List</h1>
+  <h1 data-i18n="addDownloadList">Download List</h1>
   <form id="list">
-    <input type="submit" value="Submit">
+    <input type="submit" value="Submit" data-i18n-value="addSubmit">
+    <p id="empty-list" data-i18n="addEmptyList">Your new downloading jobs appear here. For M3U8 links wait for parsing.</p>
     <div></div>
   </form>
   <div id="tools">
-    <input disabled id="rm-hls" type="button" value="Remove not HLS" title="Remove all detected media links except detected HTTP Live Stream (HLS) (M3U8) ones">
-    <input disabled id="store" type="button" value="Store Link(s)" title="Keep in the list but do not download">
-    <input disabled id="merge" type="button" value="Merge and Download" title="Consider all links in the download list as different segments of a single binary file. This is useful to get a chunked media file. Make sure to remove links that are not part of the file first. Also, note that links need to be in the correct order.">
-    <input disabled id="download" type="button" value="Download Link(s)" title="Download right now">
+    <input disabled id="rm-hls" type="button" value="Remove not HLS" data-i18n-value="addKeepHls" title="Remove all detected media links except detected HTTP Live Stream (HLS) (M3U8) ones" data-i18n-title="addKeepHlsHint">
+    <input disabled id="store" type="button" value="Store Link(s)" data-i18n-value="addStoreLinks" title="Keep in the list but do not download" data-i18n-title="addStoreLinksHint">
+    <input disabled id="merge" type="button" value="Merge and Download" data-i18n-value="addMerge" title="Consider all links in the download list as different segments of a single binary file. This is useful to get a chunked media file. Make sure to remove links that are not part of the file first. Also, note that links need to be in the correct order." data-i18n-title="addMergeHint">
+    <input disabled id="download" type="button" value="Download Link(s)" data-i18n-value="addDownloadLinks" title="Download right now" data-i18n-title="addDownloadLinksHint">
   </div>
 
+  <script src="/data/i18n.js"></script>
   <script type="text/javascript" src="m3u8-parser.js"></script>
   <script type="text/javascript" src="index.js"></script>
 </body>

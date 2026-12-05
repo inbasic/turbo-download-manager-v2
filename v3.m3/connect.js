@@ -40,7 +40,7 @@ const once = async () => {
     return chrome.offscreen.createDocument({
       url: '/downloads/index.html',
       reasons: ['IFRAME_SCRIPTING'],
-      justification: 'run TDM engine'
+      justification: chrome.i18n.getMessage('offscreenReason')
     }).catch(() => {});
   }
 };
@@ -115,7 +115,7 @@ chrome.runtime.onConnect.addListener(port => {
                     else {
                       port.postMessage({
                         method: 'reject',
-                        message: 'I am not able to find the downloaded file!'
+                        message: chrome.i18n.getMessage('downloadedFileMissing')
                       });
                     }
                   });
@@ -123,7 +123,7 @@ chrome.runtime.onConnect.addListener(port => {
                 else {
                   port.postMessage({
                     method: 'reject',
-                    message: 'The downloading job got interrupted'
+                    message: chrome.i18n.getMessage('downloadInterrupted')
                   });
                 }
               }

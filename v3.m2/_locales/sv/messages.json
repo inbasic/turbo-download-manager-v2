@@ -1,0 +1,627 @@
+{
+  "description": {
+    "message": "Hämta filer snabbare med dynamisk segmentering, samla länkar från webbsidor och pausa, återuppta eller återställ hämtningar."
+  },
+  "interfaceLanguage": {
+    "message": "sv",
+    "description": "BCP 47 language tag for the translated interface."
+  },
+  "menuExtractLinks": {
+    "message": "Samla länkar från markeringen"
+  },
+  "menuDownloadLink": {
+    "message": "Hämta länk"
+  },
+  "menuStoreLink": {
+    "message": "Spara länk till senare"
+  },
+  "menuDownloadImage": {
+    "message": "Hämta bild"
+  },
+  "menuStoreImage": {
+    "message": "Spara bild till senare"
+  },
+  "menuDownloadMedia": {
+    "message": "Hämta media"
+  },
+  "menuStoreMedia": {
+    "message": "Spara media till senare"
+  },
+  "menuExtractMediaLinks": {
+    "message": "Samla medielänkar"
+  },
+  "menuClearDetectedMedia": {
+    "message": "Rensa listan över upptäckta medielänkar i den här fliken"
+  },
+  "menuOpenTestPage": {
+    "message": "Öppna testsidan"
+  },
+  "mediaAvailable": {
+    "message": "Öppna sidans snabbmeny för att hämta medielänkarna direkt eller spara dem till senare."
+  },
+  "noDownloadLink": {
+    "message": "Det finns ingen länk att hämta."
+  },
+  "downloadedFileMissing": {
+    "message": "Det gick inte att hitta den hämtade filen."
+  },
+  "downloadInterrupted": {
+    "message": "Hämtningen avbröts."
+  },
+  "noMediaInTab": {
+    "message": "Inga medielänkar hittades i den här fliken."
+  },
+  "noLinkInSelection": {
+    "message": "Det finns ingen länk i markeringen."
+  },
+  "saveDialogTitle": {
+    "message": "Spara på disk – Turbo Download Manager"
+  },
+  "saveFileLabel": {
+    "message": "Fil att spara:"
+  },
+  "saveCopyHint": {
+    "message": "Kopiera filnamnet och klistra in det i dialogrutan för att spara filen."
+  },
+  "saveRemove": {
+    "message": "Ta bort"
+  },
+  "saveCopyName": {
+    "message": "Kopiera filnamn"
+  },
+  "saveAs": {
+    "message": "Spara som"
+  },
+  "saveWait": {
+    "message": "Vänta …"
+  },
+  "saveDone": {
+    "message": "Klart"
+  },
+  "saveNameCopied": {
+    "message": "Filnamnet har kopierats till urklipp."
+  },
+  "saveConfirmRemove": {
+    "message": "Vill du ta bort filen från tilläggets interna lagring?"
+  },
+  "saveRemoved": {
+    "message": "Filen har tagits bort"
+  },
+  "saveUnknownSize": {
+    "message": "okänd storlek"
+  },
+  "saveSizeToDisk": {
+    "message": "Spara på disk ($size$)",
+    "placeholders": {
+      "size": {
+        "content": "$1"
+      }
+    }
+  },
+  "managerClearCompleted": {
+    "message": "Rensa slutförda"
+  },
+  "managerClearCompletedTitle": {
+    "message": "Ta bort alla slutförda hämtningar från listan."
+  },
+  "managerClearFailed": {
+    "message": "Rensa misslyckade"
+  },
+  "managerClearFailedTitle": {
+    "message": "Ta bort alla misslyckade hämtningar från listan. Håll ned Skift och klicka för att avbryta alla pausade hämtningar."
+  },
+  "managerDetach": {
+    "message": "Öppna i flik"
+  },
+  "managerDetachTitle": {
+    "message": "Öppna hämtningshanteraren i en egen flik."
+  },
+  "managerAddJobs": {
+    "message": "Lägg till hämtningar"
+  },
+  "managerAddJobsTitle": {
+    "message": "Lägg till nya hämtningar. Håll ned Skift och klicka för att öppna fönstret utan att samla medielänkar från fliken eller urklipp."
+  },
+  "managerMediaDetectionTitle": {
+    "message": "Utan den här behörigheten kan tillägget bara hitta medieströmmar som spelas upp i en flik. Med behörigheten kan det även upptäcka nätverksförfrågningar efter medier som inte spelas upp."
+  },
+  "managerMediaDetection": {
+    "message": "Aktivera sökning efter medielänkar"
+  },
+  "managerNo": {
+    "message": "Nej"
+  },
+  "managerYes": {
+    "message": "Ja"
+  },
+  "managerEmpty": {
+    "message": "Filer som du hämtar visas här"
+  },
+  "managerQueued": {
+    "message": "I kö"
+  },
+  "managerOptimize": {
+    "message": "OPTIMERA"
+  },
+  "managerVectorize": {
+    "message": "VEKTORISERA"
+  },
+  "managerConvert": {
+    "message": "KONVERTERA"
+  },
+  "managerReader": {
+    "message": "LÄS"
+  },
+  "managerBeautify": {
+    "message": "FORMATERA"
+  },
+  "managerExtract": {
+    "message": "PACKA UPP"
+  },
+  "managerCancel": {
+    "message": "AVBRYT"
+  },
+  "managerPause": {
+    "message": "PAUSA"
+  },
+  "managerResume": {
+    "message": "ÅTERUPPTA"
+  },
+  "managerStart": {
+    "message": "STARTA"
+  },
+  "managerShow": {
+    "message": "VISA I MAPP"
+  },
+  "managerRemove": {
+    "message": "TA BORT"
+  },
+  "managerUnknownSize": {
+    "message": "okänd"
+  },
+  "managerSpeedThreads": {
+    "message": "Hastighet: $SPEED$/s, trådar: $THREADS$,",
+    "placeholders": {
+      "speed": {
+        "content": "$1",
+        "example": "1.5 MB"
+      },
+      "threads": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "managerSpeed": {
+    "message": "Hastighet: $SPEED$/s,",
+    "placeholders": {
+      "speed": {
+        "content": "$1",
+        "example": "1.5 MB"
+      }
+    }
+  },
+  "managerSizeProgress": {
+    "message": "$RECEIVED$ av $TOTAL$",
+    "placeholders": {
+      "received": {
+        "content": "$1",
+        "example": "1.5 MB"
+      },
+      "total": {
+        "content": "$2",
+        "example": "3.0 MB"
+      }
+    }
+  },
+  "managerSize": {
+    "message": "Storlek: $SIZE$",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "1.5 MB"
+      }
+    }
+  },
+  "managerMerging": {
+    "message": "Sammanfogar segment. Vänta …"
+  },
+  "managerError_FILE_FAILED": {
+    "message": "Filen kunde inte sparas."
+  },
+  "managerError_FILE_ACCESS_DENIED": {
+    "message": "Åtkomst till filen nekades."
+  },
+  "managerError_FILE_NO_SPACE": {
+    "message": "Det finns inte tillräckligt med diskutrymme."
+  },
+  "managerError_FILE_NAME_TOO_LONG": {
+    "message": "Filnamnet är för långt."
+  },
+  "managerError_FILE_TOO_LARGE": {
+    "message": "Filen är för stor."
+  },
+  "managerError_FILE_VIRUS_INFECTED": {
+    "message": "Ett virus upptäcktes i filen."
+  },
+  "managerError_FILE_TRANSIENT_ERROR": {
+    "message": "Ett tillfälligt filfel uppstod."
+  },
+  "managerError_FILE_BLOCKED": {
+    "message": "Filen blockerades."
+  },
+  "managerError_FILE_SECURITY_CHECK_FAILED": {
+    "message": "Säkerhetskontrollen av filen misslyckades."
+  },
+  "managerError_FILE_TOO_SHORT": {
+    "message": "Filen var kortare än väntat."
+  },
+  "managerError_FILE_HASH_MISMATCH": {
+    "message": "Filens kontrollsumma stämde inte."
+  },
+  "managerError_FILE_SAME_AS_SOURCE": {
+    "message": "Målfilen är densamma som källfilen."
+  },
+  "managerError_NETWORK_FAILED": {
+    "message": "Ett nätverksfel uppstod."
+  },
+  "managerError_NETWORK_TIMEOUT": {
+    "message": "Tidsgränsen för nätverksanslutningen överskreds."
+  },
+  "managerError_NETWORK_DISCONNECTED": {
+    "message": "Nätverksanslutningen bröts."
+  },
+  "managerError_NETWORK_SERVER_DOWN": {
+    "message": "Servern är ur drift."
+  },
+  "managerError_NETWORK_INVALID_REQUEST": {
+    "message": "Nätverksförfrågan var ogiltig."
+  },
+  "managerError_SERVER_FAILED": {
+    "message": "Ett serverfel uppstod."
+  },
+  "managerError_SERVER_NO_RANGE": {
+    "message": "Servern stöder inte hämtning av delar av filen."
+  },
+  "managerError_SERVER_BAD_CONTENT": {
+    "message": "Servern skickade ogiltigt innehåll."
+  },
+  "managerError_SERVER_UNAUTHORIZED": {
+    "message": "Servern kräver autentisering."
+  },
+  "managerError_SERVER_CERT_PROBLEM": {
+    "message": "Ett problem uppstod med serverns certifikat."
+  },
+  "managerError_SERVER_FORBIDDEN": {
+    "message": "Servern nekade åtkomst."
+  },
+  "managerError_SERVER_UNREACHABLE": {
+    "message": "Det gick inte att nå servern."
+  },
+  "managerError_SERVER_CONTENT_LENGTH_MISMATCH": {
+    "message": "Storleken på de mottagna uppgifterna stämde inte med den storlek servern angav."
+  },
+  "managerError_SERVER_CROSS_ORIGIN_REDIRECT": {
+    "message": "Servern omdirigerade hämtningen till ett annat ursprung."
+  },
+  "managerError_USER_CANCELED": {
+    "message": "Hämtningen avbröts."
+  },
+  "managerError_USER_SHUTDOWN": {
+    "message": "Hämtningen avbröts när webbläsaren stängdes."
+  },
+  "managerError_CRASH": {
+    "message": "Hämtningen avbröts på grund av en krasch."
+  },
+  "addTitle": {
+    "message": "Nya hämtningar – Turbo Download Manager"
+  },
+  "addHeading": {
+    "message": "Lägg till en hämtning"
+  },
+  "addDownloadList": {
+    "message": "Hämtningslista"
+  },
+  "addLink": {
+    "message": "Länk"
+  },
+  "addReferrer": {
+    "message": "Hänvisningssida"
+  },
+  "addThreads": {
+    "message": "Trådar:"
+  },
+  "addFilenamePlaceholder": {
+    "message": "Föreslaget filnamn (valfritt)"
+  },
+  "addUrlPlaceholder": {
+    "message": "Webbadress att hämta (obligatorisk)"
+  },
+  "addReferrerPlaceholder": {
+    "message": "Hänvisningssidans adress (valfri)"
+  },
+  "addThreadsHint": {
+    "message": "Högsta antal trådar som används samtidigt."
+  },
+  "addRemove": {
+    "message": "Ta bort"
+  },
+  "addButton": {
+    "message": "Lägg till"
+  },
+  "addSubmit": {
+    "message": "Skicka"
+  },
+  "addKeepHls": {
+    "message": "Behåll bara HLS"
+  },
+  "addKeepHlsHint": {
+    "message": "Ta bort alla upptäckta medielänkar utom HLS-länkar (M3U8)."
+  },
+  "addStoreLinks": {
+    "message": "Spara länkar till senare"
+  },
+  "addStoreLinksHint": {
+    "message": "Spara länkarna i hämtningslistan så att du kan starta hämtningen senare."
+  },
+  "addMerge": {
+    "message": "Slå ihop och hämta"
+  },
+  "addMergeHint": {
+    "message": "Hämta länkarna som delar av en och samma fil. Det är användbart om en mediefil är uppdelad i segment. Ta först bort länkar som inte hör till filen och kontrollera att de övriga ligger i rätt ordning."
+  },
+  "addDownloadLinks": {
+    "message": "Hämta länkar"
+  },
+  "addDownloadLinksHint": {
+    "message": "Starta hämtningen direkt."
+  },
+  "addEmptyList": {
+    "message": "Dina nya hämtningar visas här. Om du lägger till M3U8-länkar behöver du vänta medan spellistorna läses in."
+  },
+  "addJobCount": {
+    "message": "Antal hämtningar: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "addFetchFailed": {
+    "message": "Det gick inte att hämta filen"
+  },
+  "addParsing": {
+    "message": "Läser spellistan …"
+  },
+  "addExtractionAborted": {
+    "message": "Länkinsamlingen avbröts"
+  },
+  "addParsingM3u8": {
+    "message": "Läser M3U8-spellistan. Vänta …"
+  },
+  "addDuplicateUrl": {
+    "message": "Webbadressen finns redan i listan."
+  },
+  "addCannotMerge": {
+    "message": "Minst en av hämtningarna är redan uppdelad i segment. Det går därför inte att slå ihop hämtningarna."
+  },
+  "addInvalidKeyLength": {
+    "message": "AES-128-nyckeln måste vara 16 byte lång."
+  },
+  "addInvalidIvLength": {
+    "message": "Initieringsvektorn för AES-128 måste vara 16 byte lång."
+  },
+  "addUnsupportedEncryption": {
+    "message": "Krypteringsmetoden ”$method$” stöds inte.",
+    "placeholders": {
+      "method": {
+        "content": "$1",
+        "example": "SAMPLE-AES"
+      }
+    }
+  },
+  "addParsingProgress": {
+    "message": "Läser M3U8-spellistan ($percent$ %) …",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "75"
+      }
+    }
+  },
+  "addSegments": {
+    "message": "Antal segment: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "24"
+      }
+    }
+  },
+  "addEncryptedSegments": {
+    "message": "Antal segment (AES-128): $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "24"
+      }
+    }
+  },
+  "addParseFailed": {
+    "message": "Misslyckades: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1",
+        "example": "Invalid playlist"
+      }
+    }
+  },
+  "addInvalidUrl": {
+    "message": "Ange en giltig webbadress."
+  },
+  "addChooseHlsStream": {
+    "message": "Vilken HLS-ström vill du hämta från den här länken?\n$url$\n\n$streams$",
+    "placeholders": {
+      "url": {
+        "content": "$1",
+        "example": "https://example.org/master.m3u8"
+      },
+      "streams": {
+        "content": "$2",
+        "example": "1. 1920 × 1080"
+      }
+    }
+  },
+  "optionsTitle": {
+    "message": "Inställningar – Turbo Download Manager"
+  },
+  "optionsMaxMediaRequests": {
+    "message": "Högsta antal medieförfrågningar som sparas per flik"
+  },
+  "optionsMaxDownloads": {
+    "message": "Högsta antal samtidiga hämtningar"
+  },
+  "optionsKeepAwake": {
+    "message": "Viloläge under hämtning"
+  },
+  "optionsAwakeSystem": {
+    "message": "Håll datorn vaken"
+  },
+  "optionsAwakeDisplay": {
+    "message": "Håll även skärmen tänd"
+  },
+  "optionsAwakeNone": {
+    "message": "Tillåt viloläge"
+  },
+  "optionsSupport": {
+    "message": "Stöd utvecklingen"
+  },
+  "optionsReset": {
+    "message": "Återställ standardinställningarna"
+  },
+  "optionsSave": {
+    "message": "Spara"
+  },
+  "optionsContextMenuItem": {
+    "message": "Visa ”$item$” i snabbmenyn",
+    "placeholders": {
+      "item": {
+        "content": "$1",
+        "example": "Download Link"
+      }
+    }
+  },
+  "optionsSaved": {
+    "message": "Inställningarna har sparats."
+  },
+  "optionsConfirmReset": {
+    "message": "Dubbelklicka för att återställa inställningarna."
+  },
+  "engineRequestedSizeExceeded": {
+    "message": "Hämtningen överskrider den begärda storleken."
+  },
+  "engineFileSizeExceeded": {
+    "message": "Mer data hämtades än vad filen förväntades innehålla."
+  },
+  "engineRetryLimit": {
+    "message": "Högsta antalet försök har uppnåtts."
+  },
+  "engineSectionsTooLarge": {
+    "message": "De hämtade segmenten är större än filen."
+  },
+  "engineIncomplete": {
+    "message": "Filen är ofullständig men det finns inga fler segment att hämta."
+  },
+  "engineSizeMismatch": {
+    "message": "Content-Range och Content-Length anger olika filstorlekar."
+  },
+  "engineNoContentRange": {
+    "message": "Servern skickade inte svarshuvudet Content-Range."
+  },
+  "engineCannotVerify": {
+    "message": "Filen kunde inte verifieras."
+  },
+  "engineNotReady": {
+    "message": "Filen är inte klar."
+  },
+  "engineBadResponse": {
+    "message": "Servern returnerade ett felsvar."
+  },
+  "engineMissingLink": {
+    "message": "Det gick inte att hitta hämtningsadressen."
+  },
+  "engineCannotConnect": {
+    "message": "Det gick inte att ansluta till servern."
+  },
+  "engineMissingSize": {
+    "message": "Servern angav ingen filstorlek."
+  },
+  "engineSizeLimit": {
+    "message": "Filen är större än den tillåtna storleken."
+  },
+  "engineLengthNotComputable": {
+    "message": "Servern meddelar att filstorleken inte går att beräkna."
+  },
+  "engineAcceptRanges": {
+    "message": "Servern angav inte stöd för byteintervall (Accept-Ranges: $VALUE$).",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "none"
+      }
+    }
+  },
+  "engineSegmentStatus": {
+    "message": "Servern svarade med HTTP $STATUS$ på en segmentförfrågan.",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "200"
+      }
+    }
+  },
+  "engineCannotResume": {
+    "message": "Kan inte återuppta hämtningen: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "Connection refused"
+      }
+    }
+  },
+  "engineInsufficientSpace": {
+    "message": "Filen kräver $SIZE$ byte men bara $AVAILABLE$ byte är tillgängliga.",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "2048"
+      },
+      "available": {
+        "content": "$2",
+        "example": "1024"
+      }
+    }
+  },
+  "engineEncryptionUnsupported": {
+    "message": "Krypteringsmetoden $METHOD$ stöds inte.",
+    "placeholders": {
+      "method": {
+        "content": "$1",
+        "example": "AES-256"
+      }
+    }
+  },
+  "engineRetryWithFetch": {
+    "message": "$REASON$ Försöker igen med Fetch-API:et …",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "The server did not report the file size."
+      }
+    }
+  },
+  "engineFetchFailed": {
+    "message": "Det gick inte att hämta filen."
+  }
+}

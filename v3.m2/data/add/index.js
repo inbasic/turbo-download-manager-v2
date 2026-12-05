@@ -1,4 +1,4 @@
-/* global m3u8Parser */
+/* global localize, m3u8Parser */
 'use strict';
 
 const args = new URLSearchParams(location.search);
@@ -24,7 +24,7 @@ const check = () => {
     }
   }) === false || entries.length === 0;
 
-  document.title = 'Number of Jobs: ' + entries.length;
+  document.title = chrome.i18n.getMessage('addJobCount', String(entries.length));
   document.body.dataset.count = entries.length;
 };
 
@@ -67,7 +67,7 @@ const get = async (link, type = 'text') => {
     }
   }
   else {
-    throw Error('Failed to fetch');
+    throw Error(chrome.i18n.getMessage('addFetchFailed'));
   }
 };
 // const get = (link, type = 'text') => new Promise((resolve, reject) => chrome.tabs.sendMessage(tabId, {
@@ -97,7 +97,7 @@ const one = job => {
 
   if (job.link.indexOf('.m3u8') !== -1 || job.link.startsWith('data:audio/mpegurl')) {
     const span = clone.querySelector('[name=links]');
-    span.textContent = 'Parsing...';
+    span.textContent = chrome.i18n.getMessage('addParsing');
     const parse = link => get(link).then(async content => {
       const path = (root, rel) => {
         let a = root.split('/');
@@ -136,9 +136,10 @@ const one = job => {
             msgs.push(pathname);
           }
         }
-        const index = prompt(`Which HLS stream would you like to get for:\n` +
-          job.link + `\n\n` +
-          msgs.map((s, i) => (i + 1) + '. ' + s).join('\n'), 1);
+        const index = prompt(chrome.i18n.getMessage('addChooseHlsStream', [
+          job.link,
+          msgs.map((s, i) => (i + 1) + '. ' + s).join('\n')
+        ]), 1);
         if (index) {
           const uri = parser.manifest.playlists[Number(index) - 1].uri;
           if (uri) {
@@ -149,7 +150,7 @@ const one = job => {
           }
         }
         else {
-          span.textContent = 'extraction aborted';
+          span.textContent = chrome.i18n.getMessage('addExtractionAborted');
         }
       }
       else if (parser.manifest && parser.manifest.segments) {
@@ -175,13 +176,13 @@ const one = job => {
                 key.value = buffer;
 
                 if (key.value.length !== 16) {
-                  throw Error('key.value length is not 128 bytes');
+                  throw Error(chrome.i18n.getMessage('addInvalidKeyLength'));
                 }
                 else if (key.method !== 'AES-128') {
-                  throw Error(`"${key.method}" encryption is not supported`);
+                  throw Error(chrome.i18n.getMessage('addUnsupportedEncryption', String(key.method)));
                 }
                 else if (key.iv && key.iv.length !== 16) {
-                  throw Error('key.iv length is not 128 bytes');
+                  throw Error(chrome.i18n.getMessage('addInvalidIvLength'));
                 }
                 else {
                   parser.cache[key.uri] = key;
@@ -195,12 +196,12 @@ const one = job => {
           };
           parser.cache = {};
 
-          span.textContent = 'Parsing M3U8. Please wait...';
+          span.textContent = chrome.i18n.getMessage('addParsingM3u8');
           try {
             let n = 0;
             for (const segment of parser.manifest.segments) {
               const percent = (n / parser.manifest.segments.length * 100).toFixed(0);
-              span.textContent = `Parsing M3U8 (${percent}%)...`;
+              span.textContent = chrome.i18n.getMessage('addParsingProgress', percent);
               n += 1;
               const key = await parse(segment);
               if (key) {
@@ -208,10 +209,10 @@ const one = job => {
               }
             }
             if (keys.length) {
-              span.textContent = 'Segments (AES-128): ' + links.length;
+              span.textContent = chrome.i18n.getMessage('addEncryptedSegments', String(links.length));
             }
             else {
-              span.textContent = 'Segments: ' + links.length;
+              span.textContent = chrome.i18n.getMessage('addSegments', String(links.length));
             }
 
             span.links = links;
@@ -219,17 +220,18 @@ const one = job => {
             check();
           }
           catch (e) {
-            span.textContent = 'Failed: ' + e.message;
+            span.textContent = chrome.i18n.getMessage('addParseFailed', e.message);
           }
         }
       }
-    }).catch(() => span.textContent = 'Failed to fetch');
+    }).catch(() => span.textContent = chrome.i18n.getMessage('addFetchFailed'));
     parse(job.link);
   }
 
   return clone;
 };
 one.t = document.getElementById('entry');
+localize(one.t.content);
 
 const start = () => {
   let referrer = args.get('referrer');
@@ -273,15 +275,15 @@ document.getElementById('new').addEventListener('submit', e => {
 {
   document.querySelector('#new [name=link]').addEventListener('input', ({target}) => {
     if (links.has(target.value)) {
-      target.setCustomValidity('This URL is already in the list');
+      target.setCustomValidity(chrome.i18n.getMessage('addDuplicateUrl'));
     }
     else {
       try {
         new URL(target.value);
         target.setCustomValidity('');
       }
-      catch (err) {
-        target.setCustomValidity('Invalid URL: ' + err.message);
+      catch {
+        target.setCustomValidity(chrome.i18n.getMessage('addInvalidUrl'));
       }
     }
   });
@@ -326,7 +328,7 @@ document.getElementById('list').addEventListener('click', e => {
     }
     else if (method === 'merge') {
       if (jobs.some(j => j.links)) {
-        return alert('There is at least one job which is segmented! Cannot merge jobs');
+        return alert(chrome.i18n.getMessage('addCannotMerge'));
       }
       const job = {
         ...jobs[0],

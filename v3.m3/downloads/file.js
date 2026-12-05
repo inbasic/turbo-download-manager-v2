@@ -35,7 +35,8 @@ class File { /* write to disk */
   async space(size) {
     const {quota, usage} = await navigator.storage.estimate();
     if (quota - usage < size) {
-      throw Error(`FATAL: requested filesize is "${size}", but granted filesize is "${quota - usage}"`);
+      throw downloadError(`FATAL: requested filesize is "${size}", but granted filesize is "${quota - usage}"`,
+        'engineInsufficientSpace', size, quota - usage);
     }
   }
   open() {
@@ -183,7 +184,7 @@ class File { /* write to disk */
         }, importedKey, chunk.buffer)).then(resolve, reject);
       }
       else {
-        reject(Error(`"${key.method}" encryption is not supported`));
+        reject(downloadError(`"${key.method}" encryption is not supported`, 'engineEncryptionUnsupported', key.method));
       }
     });
   }

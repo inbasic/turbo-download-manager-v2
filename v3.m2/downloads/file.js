@@ -34,7 +34,8 @@ class File { /* write to disk */
   async space(size) {
     const {quota, usage} = await navigator.storage.estimate();
     if (quota - usage < size) {
-      throw Error(`FATAL: requested filesize is "${size}", but granted filesize is "${quota - usage}"`);
+      throw downloadError(`FATAL: requested filesize is "${size}", but granted filesize is "${quota - usage}"`,
+        'engineInsufficientSpace', size, quota - usage);
     }
   }
   async open() {
@@ -182,7 +183,7 @@ class File { /* write to disk */
         }, importedKey, chunk.buffer)).then(resolve, reject);
       }
       else {
-        reject(Error(`"${key.method}" encryption is not supported`));
+        reject(downloadError(`"${key.method}" encryption is not supported`, 'engineEncryptionUnsupported', key.method));
       }
     });
   }
@@ -407,12 +408,12 @@ class File { /* write to disk */
                   resolve(d);
                 }
                 else {
-                  reject(Error('I am not able to find the downloaded file!'));
+                  reject(downloadError('I am not able to find the downloaded file!', 'downloadedFileMissing'));
                 }
               });
             }
             else {
-              reject(Error('The downloading job got interrupted'));
+              reject(downloadError('The downloading job got interrupted', 'downloadInterrupted'));
             }
           }
         }

@@ -27,9 +27,9 @@ else {
 document.getElementById('filename').textContent = options.filename;
 
 
-const format = (bytes, na = 'NA') => {
-  if (bytes <= 0) {
-    return na;
+const format = bytes => {
+  if (!(bytes > 0)) {
+    return chrome.i18n.getMessage('saveUnknownSize');
   }
   const thresh = 1024;
   if (Math.abs(bytes) < thresh) {
@@ -42,9 +42,9 @@ const format = (bytes, na = 'NA') => {
     ++u;
   }
   while (Math.abs(bytes) >= thresh && u < units.length - 1);
-  return bytes.toFixed(1) + ' ' + units[u];
+  return bytes.toLocaleString(chrome.i18n.getUILanguage(), {minimumFractionDigits: 1, maximumFractionDigits: 1}) + ' ' + units[u];
 };
-document.title = 'Move ' + format(options.size) + ' to Disk';
+document.title = chrome.i18n.getMessage('saveSizeToDisk', format(options.size));
 
 document.getElementById('save').onclick = async e => {
   try {
@@ -62,40 +62,41 @@ document.getElementById('save').onclick = async e => {
     const writable = await disk.createWritable();
     await file.open();
     let current = 0;
+    const percent = new Intl.NumberFormat(chrome.i18n.getUILanguage(), {style: 'percent'});
     const stream = file.stream(options, () => {
       current += 1;
-      if (total !== -1) {
-        document.title = (current / total * 100).toFixed(0) + '%';
+      if (total > 0) {
+        document.title = percent.format(current / total);
       }
     });
 
     e.target.disabled = true;
     document.getElementById('remove').disabled = true;
-    document.title = 'Please wait...';
+    document.title = chrome.i18n.getMessage('saveWait');
     await stream.pipeTo(writable);
     port.postMessage({
       method: 'closed',
       code: 0
     });
-    document.title = 'Done';
+    document.title = chrome.i18n.getMessage('saveDone');
     window.close();
   }
   catch (e) {
-    document.title = e.message;
+    document.title = e.i18n ? localizedDownloadError(e.i18n) : e.message;
   }
 };
 
 document.getElementById('copy').onclick = () => {
   navigator.clipboard.writeText(options.filename)
-    .then(() => document.title = 'Filename is copied to the clipboard')
+    .then(() => document.title = chrome.i18n.getMessage('saveNameCopied'))
     .catch(e => document.title = e.message);
 };
 
 document.getElementById('remove').onclick = async e => {
-  if (window.confirm('Please confirm removing the file from the internal storage')) {
+  if (window.confirm(chrome.i18n.getMessage('saveConfirmRemove'))) {
     e.target.disabled = true;
     document.getElementById('save').disabled = true;
-    document.title = 'Please wait...';
+    document.title = chrome.i18n.getMessage('saveWait');
     await file.open();
     port.postMessage({
       method: 'close-db'
@@ -105,7 +106,7 @@ document.getElementById('remove').onclick = async e => {
       method: 'closed',
       code: 0
     });
-    document.title = 'Removed';
+    document.title = chrome.i18n.getMessage('saveRemoved');
     window.close();
   }
 };

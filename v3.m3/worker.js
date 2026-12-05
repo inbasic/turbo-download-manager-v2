@@ -101,7 +101,7 @@ const onMessage = (request, sender, response) => {
         await chrome.offscreen.createDocument({
           url: '/downloads/index.html',
           reasons: ['IFRAME_SCRIPTING'],
-          justification: 'run TDM engine'
+          justification: chrome.i18n.getMessage('offscreenReason')
         }).catch(() => {});
       }
       Promise.all([
@@ -178,7 +178,7 @@ const onMessage = (request, sender, response) => {
       response(true);
     }
     else {
-      notify('There is no link to download');
+      notify(chrome.i18n.getMessage('noDownloadLink'));
     }
   }
   else if (request.method === 'store-links') {
@@ -243,7 +243,7 @@ const onMessage = (request, sender, response) => {
     });
     chrome.action.setTitle({
       tabId: sender.tab.id,
-      title: 'Use page context to download or store collected media links'
+      title: chrome.i18n.getMessage('mediaAvailable')
     });
   }
 };
@@ -357,52 +357,52 @@ manager.onChanged.addListener(info => {
     const map = {
       'extract-links': {
         contexts: ['selection'],
-        title: 'Extract Links',
+        title: chrome.i18n.getMessage('menuExtractLinks'),
         documentUrlPatterns: ['*://*/*']
       },
       'download-link': {
         contexts: ['link'],
-        title: 'Download Link',
+        title: chrome.i18n.getMessage('menuDownloadLink'),
         targetUrlPatterns: ['*://*/*']
       },
       'store-link': {
         contexts: ['link'],
-        title: 'Store Link',
+        title: chrome.i18n.getMessage('menuStoreLink'),
         targetUrlPatterns: ['*://*/*']
       },
       'download-image': {
         contexts: ['image'],
-        title: 'Download Image',
+        title: chrome.i18n.getMessage('menuDownloadImage'),
         targetUrlPatterns: ['*://*/*', 'data:image/*']
       },
       'store-image': {
         contexts: ['image'],
-        title: 'Store Image',
+        title: chrome.i18n.getMessage('menuStoreImage'),
         targetUrlPatterns: ['*://*/*', 'data:image/*']
       },
       'download-media': {
         contexts: ['audio', 'video'],
-        title: 'Download Media',
+        title: chrome.i18n.getMessage('menuDownloadMedia'),
         targetUrlPatterns: ['*://*/*', 'data:video/*']
       },
       'store-media': {
         contexts: ['audio', 'video'],
-        title: 'Store Media',
+        title: chrome.i18n.getMessage('menuStoreMedia'),
         targetUrlPatterns: ['*://*/*', 'data:video/*']
       },
       'extract-requests': {
         contexts: ['page'],
-        title: 'Extract Media Links',
+        title: chrome.i18n.getMessage('menuExtractMediaLinks'),
         documentUrlPatterns: ['*://*/*']
       },
       'clear-cache': {
         contexts: ['browser_action'],
-        title: 'Clear Detected Media List (for this tab)',
+        title: chrome.i18n.getMessage('menuClearDetectedMedia'),
         documentUrlPatterns: ['*://*/*']
       },
       'test': {
         contexts: ['browser_action'],
-        title: 'Open Test Page',
+        title: chrome.i18n.getMessage('menuOpenTestPage'),
         documentUrlPatterns: ['*://*/*']
       }
     };

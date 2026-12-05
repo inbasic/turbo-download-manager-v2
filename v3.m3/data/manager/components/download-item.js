@@ -1,4 +1,17 @@
 const isFirefox = /Firefox/.test(navigator.userAgent);
+const byteNumber = new Intl.NumberFormat(chrome.i18n.getUILanguage(), {maximumFractionDigits: 0});
+const sizeNumber = new Intl.NumberFormat(chrome.i18n.getUILanguage(), {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1
+});
+
+// Use localized names for known downloads.InterruptReason codes and preserve other diagnostics.
+const interruptionMessage = ({error, errorDetail}) => {
+  if (errorDetail) {
+    return localizedDownloadError(errorDetail);
+  }
+  return /^[A-Z_]+$/.test(error) ? chrome.i18n.getMessage('managerError_' + error) || error : error;
+};
 
 class DownloadItem extends HTMLElement {
   constructor() {
@@ -29,8 +42,11 @@ class DownloadItem extends HTMLElement {
         .entry[data-paused=true][data-state="in_progress"][data-queue=true] {
           background-color: var(--state-queue);
         }
-        .entry[data-paused=true][data-state="in_progress"][data-queue=true]::after {
-          content: 'In Queue';
+        .entry [data-id=queue] {
+          display: none;
+        }
+        .entry[data-paused=true][data-state="in_progress"][data-queue=true] [data-id=queue] {
+          display: block;
           position: absolute;
           top: 0;
           right: 0;
@@ -225,6 +241,7 @@ class DownloadItem extends HTMLElement {
         }
       </style>
       <div class="entry">
+        <span data-id="queue" data-i18n="managerQueued">In Queue</span>
         <img data-id="icon" src="download.png">
         <div data-id="name-container">
           <span data-id="name" data-command="open"></span>
@@ -236,22 +253,22 @@ class DownloadItem extends HTMLElement {
             <span data-id="size"></span>
           </div>
           <div data-id="actions">
-            <span data-remote data-command="png-optimizer">OPTIMIZE</span>
+            <span data-remote data-command="png-optimizer" data-i18n="managerOptimize">OPTIMIZE</span>
             <span data-remote data-command="image-to-base64">BASE64</span>
-            <span data-remote data-command="image-vectorizer">VECTORIZE</span>
-            <span data-remote data-command="video-converter">CONVERT</span>
-            <span data-remote data-command="audio-converter">CONVERT</span>
+            <span data-remote data-command="image-vectorizer" data-i18n="managerVectorize">VECTORIZE</span>
+            <span data-remote data-command="video-converter" data-i18n="managerConvert">CONVERT</span>
+            <span data-remote data-command="audio-converter" data-i18n="managerConvert">CONVERT</span>
             <span data-remote data-command="convert-to-mp3">MP3</span>
-            <span data-remote data-command="epub-reader">READER</span>
-            <span data-remote data-command="pdf-reader">READER</span>
-            <span data-remote data-command="json-beautifier">BEAUTIFY</span>
-            <span data-remote data-command="zip-manager">EXTRACT</span>
-            <span data-command="cancel">CANCEL</span>
-            <span data-command="pause">PAUSE</span>
-            <span data-command="resume">RESUME</span>
-            <span data-command="start">START</span>
-            <span data-command="show">SHOW</span>
-            <span data-command="erase">REMOVE</span>
+            <span data-remote data-command="epub-reader" data-i18n="managerReader">READER</span>
+            <span data-remote data-command="pdf-reader" data-i18n="managerReader">READER</span>
+            <span data-remote data-command="json-beautifier" data-i18n="managerBeautify">BEAUTIFY</span>
+            <span data-remote data-command="zip-manager" data-i18n="managerExtract">EXTRACT</span>
+            <span data-command="cancel" data-i18n="managerCancel">CANCEL</span>
+            <span data-command="pause" data-i18n="managerPause">PAUSE</span>
+            <span data-command="resume" data-i18n="managerResume">RESUME</span>
+            <span data-command="start" data-i18n="managerStart">START</span>
+            <span data-command="show" data-i18n="managerShow">SHOW</span>
+            <span data-command="erase" data-i18n="managerRemove">REMOVE</span>
           </div>
         </div>
         <div data-id="progress">
@@ -264,6 +281,7 @@ class DownloadItem extends HTMLElement {
         </div>
       </div>
     `;
+    localize(shadowRoot);
     this.entry = shadowRoot.querySelector('.entry');
   }
   connectedCallback() {
@@ -277,13 +295,13 @@ class DownloadItem extends HTMLElement {
       }
     });
   }
-  format(bytes, na = 'NA') {
-    if (bytes <= 0) {
-      return na;
+  format(bytes, na) {
+    if (!(bytes > 0)) {
+      return na || chrome.i18n.getMessage('managerUnknownSize');
     }
     const thresh = 1024;
     if (Math.abs(bytes) < thresh) {
-      return bytes + ' B';
+      return byteNumber.format(bytes) + ' B';
     }
     const units = ['KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
     let u = -1;
@@ -292,7 +310,7 @@ class DownloadItem extends HTMLElement {
       ++u;
     }
     while (Math.abs(bytes) >= thresh && u < units.length - 1);
-    return bytes.toFixed(1) + ' ' + units[u];
+    return sizeNumber.format(bytes) + ' ' + units[u];
   }
   progress(d) {
     const {entry} = this;
@@ -333,16 +351,16 @@ class DownloadItem extends HTMLElement {
     const {format, entry} = this;
     const e = entry.querySelector('[data-id=speed]');
     if ('speed' in d) {
-      e.textContent = 'Speed: ' + format(speed, '0') + '/s, Threads: ' + threads + ',';
+      e.textContent = chrome.i18n.getMessage('managerSpeedThreads', [format(speed, '0 B'), String(threads)]);
     }
     else {
       if (totalBytes > 0) {
         const s = (totalBytes - bytesReceived) / (new Date(estimatedEndTime) - Date.now()) * 1000;
-        e.textContent = 'Speed: ' + (bytesReceived && estimatedEndTime ? format(s) + '/s,' : '0 B/s,');
+        e.textContent = chrome.i18n.getMessage('managerSpeed', bytesReceived && estimatedEndTime ? format(s) : '0 B');
       }
       else {
         const s = bytesReceived / (Date.now() - new Date(startTime)) * 1000;
-        e.textContent = 'Speed: ' + (bytesReceived && startTime ? format(s) + '/s,' : '0 B/s,');
+        e.textContent = chrome.i18n.getMessage('managerSpeed', bytesReceived && startTime ? format(s) : '0 B');
       }
     }
   }
@@ -350,13 +368,11 @@ class DownloadItem extends HTMLElement {
     const {format, entry} = this;
     const e = entry.querySelector('[data-id=size]');
     if (state === 'in_progress') {
-      e.textContent = format(bytesReceived) + ' of ' + format(totalBytes > 0 ? totalBytes : fileSize);
-    }
-    else if (state === 'not_started') {
-      e.textContent = 'Size: NA';
+      e.textContent = chrome.i18n.getMessage('managerSizeProgress', [format(bytesReceived), format(totalBytes > 0 ? totalBytes : fileSize)]);
     }
     else {
-      e.textContent = 'Size: ' + format(totalBytes > 0 ? totalBytes : fileSize);
+      const size = state === 'not_started' ? 0 : (totalBytes > 0 ? totalBytes : fileSize);
+      e.textContent = chrome.i18n.getMessage('managerSize', format(size));
     }
   }
   meta(d) {
@@ -367,11 +383,12 @@ class DownloadItem extends HTMLElement {
       d.state = 'in_progress';
     }
 
+    link.title = d.errorDetail ? '' : (d.error || '');
     if (d.error) {
-      link.textContent = d.error;
+      link.textContent = interruptionMessage(d);
     }
     else if (d.state === 'transfer') {
-      link.textContent = 'Merging Segments. Please wait...';
+      link.textContent = chrome.i18n.getMessage('managerMerging');
     }
     Object.assign(entry.dataset, {
       paused: d.paused,
@@ -400,7 +417,7 @@ class DownloadItem extends HTMLElement {
     const {entry} = this;
     const link = entry.querySelector('[data-id=link]');
 
-    link.textContent = d.error || d.finalUrl || d.url;
+    link.textContent = interruptionMessage(d) || d.finalUrl || d.url;
     link.href = d.finalUrl || d.url;
 
     Object.assign(entry.dataset, {

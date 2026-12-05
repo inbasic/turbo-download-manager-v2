@@ -65,8 +65,10 @@ header > span {
   flex: 1;
   overflow: auto;
 }
-#entries:empty::before {
-  content: 'Files you download appear here';
+#empty {
+  display: none;
+}
+#entries:empty + #empty {
   display: flex;
   align-items: center;
   justify-content: center;

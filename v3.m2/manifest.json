@@ -32,6 +32,7 @@
   "homepage_url": "https://www.add0n.com/turbo-download-manager-v2.html",
   "background": {
     "scripts": [
+      "downloads/errors.js",
       "downloads/file.js",
       "downloads/get.js",
       "downloads/manager.js",
